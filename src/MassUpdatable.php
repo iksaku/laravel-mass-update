@@ -2,6 +2,7 @@
 
 namespace Iksaku\Laravel\MassUpdate;
 
+use BackedEnum;
 use Iksaku\Laravel\MassUpdate\Exceptions\EmptyUniqueByException;
 use Iksaku\Laravel\MassUpdate\Exceptions\MassUpdatingAndFilteringModelUsingTheSameColumn;
 use Iksaku\Laravel\MassUpdate\Exceptions\MissingFilterableColumnsException;
@@ -41,6 +42,10 @@ trait MassUpdatable
         }
 
         $escape = function (mixed $value) use ($query) {
+            if ($value instanceof BackedEnum) {
+                $value = $value->value;
+            }
+
             if ($value instanceof Arrayable) {
                 $value = $value->toArray();
             }
