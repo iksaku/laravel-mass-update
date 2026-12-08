@@ -2,6 +2,20 @@
 
 All notable changes to `laravel-mass-update` will be documented in this file.
 
+## v2.1.0 - 2026-12-08
+
+### What's Changed
+
+* `massUpdate()` now accepts backed enums in array records, both as update values and as `uniqueBy` values, by @hanming5 in https://github.com/iksaku/laravel-mass-update/pull/21
+
+If a backed enum also implements Laravel's `Arrayable` or `Jsonable` interface, passing the enum directly now stores its backing value. To keep storing its JSON representation, pass the result of `toArray()` or `toJson()` as the update value.
+
+### New Contributors
+
+* @hanming5 made their first contribution in https://github.com/iksaku/laravel-mass-update/pull/21
+
+**Full Changelog**: https://github.com/iksaku/laravel-mass-update/compare/2.0.0...2.1.0
+
 ## v2.0.0 - 2026-04-13
 
 ### What's Changed
@@ -9,6 +23,7 @@ All notable changes to `laravel-mass-update` will be documented in this file.
 * Laravel 13.x Compatibility by @laravel-shift in https://github.com/iksaku/laravel-mass-update/pull/19
 
 ### Breaking Changes
+
 * The `Mode::massUpdateQuietly()` method has been removed in favor of Laravel's built-in `Model::withoutTimestamps()` method. [Learn more](https://laravel.com/docs/11.x/eloquent#timestamps)
 
 **Full Changelog**: https://github.com/iksaku/laravel-mass-update/compare/1.0.9...2.0.0
