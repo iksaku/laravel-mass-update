@@ -1,5 +1,7 @@
 <?php
 
+use Iksaku\Laravel\MassUpdate\Tests\App\Enums\Rank;
+use Iksaku\Laravel\MassUpdate\Tests\App\Enums\Username;
 use Iksaku\Laravel\MassUpdate\Tests\App\Models\User;
 use Illuminate\Support\Facades\DB;
 
@@ -80,3 +82,37 @@ it('can compile strings', function (string $name) {
     'double quoted string' => 'Jorge "iksaku" González',
     'complex string' => '"\'Jorge \"\\\'iksaku\\\'\" González\'"',
 ]);
+
+it('can compile backed enum values', function () {
+    User::factory()->createMany([
+        ['username' => 'iksaku'],
+        ['username' => 'gm_mtz'],
+    ]);
+
+    User::query()->massUpdate([
+        ['id' => 1, 'rank' => Rank::Senior],
+        ['id' => 2, 'rank' => Rank::Junior],
+    ]);
+
+    expect(User::query()->pluck('rank', 'id')->all())->toBe([1 => 10, 2 => 1]);
+});
+
+it('can filter by backed enum values', function () {
+    User::factory()->createMany([
+        ['username' => 'iksaku'],
+        ['username' => 'gm_mtz'],
+    ]);
+
+    User::query()->massUpdate(
+        values: [
+            ['username' => Username::Iksaku, 'name' => 'Jorge González'],
+            ['username' => Username::GmMtz, 'name' => 'Gladys Martínez'],
+        ],
+        uniqueBy: 'username'
+    );
+
+    expect(User::query()->pluck('name', 'username')->all())->toBe([
+        'iksaku' => 'Jorge González',
+        'gm_mtz' => 'Gladys Martínez',
+    ]);
+});
